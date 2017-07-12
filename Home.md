@@ -26,7 +26,7 @@ Note: you need TACC's multifactor authentication already set up.
 
 ## 1. Create a batch script for running an R job (serial)
 
-The following is an example running an R script using one node:
+The following is an example running an R script named "myRjob.batch" (just an arbitrary name including the file extension) :
 
     #SBATCH -J myRjob           # Job name (change this)
     #SBATCH -o myRjob.o%j       # Name of stdout output file (change this)
@@ -48,12 +48,18 @@ The following is an example running an R script using one node:
     # Launch serial code...
     Rscript mainScript-only2.R   # Change mainScript-only2.R to your R script
     
+Note: To find out where my $WORK space is, try `echo $WORK` from your Stampede2 prompt
 
 ## 2. Submit the batch script
 
-`login3.stampede2(4)$ sbatch` 
+Run sbatch command:
+
+`login3.stampede2(4)$ sbatch myRjob.batch` 
 
 ## 3. Is my job running?
+
+Run squeue command:
+
 `login3.stampede2(5)$ squeue -u <username>`
 
 If it says R in the ST (status) column, that means it's running. 
