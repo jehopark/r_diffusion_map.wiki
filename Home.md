@@ -2,21 +2,29 @@ Welcome to the R Diffusion Map wiki!
 
 # Login to Stampede2
 
-`[local]$ ssh <username>@login.xsede.org`
+## via XSEDE login node
+
+1. Login to XSEDE
+
+    [local]$ ssh <username>@login.xsede.org
 
 Note: XSEDE added another layer for authentication. So besides your password for XSEDE, you need to set up MFA (Multi-Factor Authentication) with Duo. Please follow the instructions at <https://portal.xsede.org/mfa>
 
-Once you logged in to login.xsede.org, then 
-`[<username>@ssohub ~]$ gsissh stampede2`
+2. Once you logged in to login.xsede.org, then 
+
+    [<username>@ssohub ~]$ gsissh stampede2
 
 ## ssh to Stampede2 directly
-`$ ssh <username>@stampede2.tacc.utexas.edu`
 
-Note: If you haven't set up TACC's multifactor authentication, please set it up
+(This might need extra steps to set up/change Stampede2 local password. To do so, please submit an XSEDE support ticket via <https://portal.xsede.org/help-desk>)
 
-# Submit a job
+    [local]$ ssh <username>@stampede2.tacc.utexas.edu`
 
-## batch script for running an R job (serial)
+Note: you need TACC's multifactor authentication already set up.
+
+#  Running an R job
+
+## 1. Create a batch script for running an R job (serial)
 
 The following is an example running an R script using one node:
 
@@ -41,11 +49,11 @@ The following is an example running an R script using one node:
     Rscript mainScript-only2.R   # Change mainScript-only2.R to your R script
     
 
-## Submit the batch script
+## 2. Submit the batch script
 
 `login3.stampede2(4)$ sbatch` 
 
-# Is my job running?
+## 3. Is my job running?
 `login3.stampede2(5)$ squeue -u <username>`
 
 If it says R in the ST (status) column, that means it's running. 
