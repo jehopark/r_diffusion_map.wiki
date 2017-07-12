@@ -16,6 +16,7 @@ Note: If you haven't set up TACC's multifactor authentication, please set it up
 
 # Submit a job
 ## batch script for running an R job (serial)
+
 The following is an example running an R script using one node:
 ==== 
     #SBATCH -J myRjob           # Job name (change this)
