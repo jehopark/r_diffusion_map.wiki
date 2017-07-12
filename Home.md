@@ -8,7 +8,7 @@
 
 Note: XSEDE added another layer for authentication. So besides your password for XSEDE, you need to set up MFA (Multi-Factor Authentication) with Duo. Please follow the instructions at <https://portal.xsede.org/mfa>
 
-2. Once you logged in to login.xsede.org, then 
+2. Once you logged in to login.xsede.org, then use gsissh command:
 
     `[username@ssohub ~]$ gsissh stampede2`
 
