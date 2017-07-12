@@ -3,6 +3,7 @@ Welcome to the R Diffusion Map wiki!
 # Login to Stampede2
 
 `[local]$ ssh <username>@login.xsede.org`
+
 Note: XSEDE added another layer for authentication. So besides your password for XSEDE, you need to set up MFA (Multi-Factor Authentication) with Duo. Please follow the instructions at <https://portal.xsede.org/mfa>
 
 Once you logged in to login.xsede.org, then 
@@ -10,33 +11,33 @@ Once you logged in to login.xsede.org, then
 
 ## ssh to Stampede2 directly
 `$ ssh <username>@stampede2.tacc.utexas.edu`
+
 Note: If you haven't set up TACC's multifactor authentication, please set it up
 
 # Submit a job
 ## batch script for running an R job (serial)
 The following is an example running an R script using one node:
 ==== 
-#SBATCH -J myRjob           # Job name (change this)
-#SBATCH -o myRjob.o%j       # Name of stdout output file (change this)
-#SBATCH -e myRjob.e%j       # Name of stderr error file (change this)
-#SBATCH -p normal           # Queue (partition) name (don't change)
-#SBATCH -N 1                # Total # of nodes (don't change; must be 1 for serial)
-#SBATCH -n 1                # Total # of mpi tasks (don't change; should be 1 for serial)
-#SBATCH -t 01:30:00         # Run time (hh:mm:ss) (change this)
-#SBATCH --mail-user=jepark@hmc.edu # Email me when it's done (change this)
-#SBATCH --mail-type=all     # Send email at begin and end of job (don't change)
-#SBATCH -A TG-TRA120022     # Allocation name (don't change; req'd if you have more than 1)
-
-# Other commands must follow all #SBATCH directives...
-module load Rstats  # Load R environment
-cd $WORK            # Change directory to $WORK where my R script and data are
-pwd                 # Just to have the info in the output file
-date                # Ditto
-
-# Launch serial code...
-
-Rscript mainScript-only2.R   # Change mainScript-only2.R to your R script
-
+    #SBATCH -J myRjob           # Job name (change this)
+    #SBATCH -o myRjob.o%j       # Name of stdout output file (change this)
+    #SBATCH -e myRjob.e%j       # Name of stderr error file (change this)
+    #SBATCH -p normal           # Queue (partition) name (don't change)
+    #SBATCH -N 1                # Total # of nodes (don't change; must be 1 for serial)
+    #SBATCH -n 1                # Total # of mpi tasks (don't change; should be 1 for serial)
+    #SBATCH -t 01:30:00         # Run time (hh:mm:ss) (change this)
+    #SBATCH --mail-user=jepark@hmc.edu # Email me when it's done (change this)
+    #SBATCH --mail-type=all     # Send email at begin and end of job (don't change)
+    #SBATCH -A TG-TRA120022     # Allocation name (don't change; req'd if you have more than 1)
+    
+    # Other commands must follow all #SBATCH directives...
+    module load Rstats  # Load R environment
+    cd $WORK            # Change directory to $WORK where my R script and data are
+    pwd                 # Just to have the info in the output file
+    date                # Ditto
+    
+    # Launch serial code...
+    Rscript mainScript-only2.R   # Change mainScript-only2.R to your R script
+    
 =====
 
 ## Submit the batch script
