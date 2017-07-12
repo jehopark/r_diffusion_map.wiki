@@ -4,19 +4,19 @@
 
 1. Login to XSEDE
 
-    `[local]$ ssh username@login.xsede.org`
+    [local]$ ssh username@login.xsede.org
 
 Note: XSEDE added another layer for authentication. So besides your password for XSEDE, you need to set up MFA (Multi-Factor Authentication) with Duo. Please follow the instructions at <https://portal.xsede.org/mfa>
 
 2. Once you logged in to login.xsede.org, then 
 
-    `[username@ssohub ~]$ gsissh stampede2`
+    [username@ssohub ~]$ gsissh stampede2
 
 ## ssh to Stampede2 directly
 
 (This might need extra steps to set up/change Stampede2 local password. To do so, please submit an XSEDE support ticket via <https://portal.xsede.org/help-desk>)
 
-    `[local]$ ssh username@stampede2.tacc.utexas.edu`
+    [local]$ ssh username@stampede2.tacc.utexas.edu
 
 Note: you need TACC's multi-Factor authentication already set up.
 
