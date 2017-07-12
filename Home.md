@@ -40,21 +40,24 @@ The following is an example running an R script using one node:
     # Launch serial code...
     Rscript mainScript-only2.R   # Change mainScript-only2.R to your R script
     
-=====
 
 ## Submit the batch script
 
-`login3.stampede2(4)$ sbatch 
+`login3.stampede2(4)$ sbatch` 
 
 # Is my job running?
 `login3.stampede2(5)$ squeue -u <username>`
+
 If it says R in the ST (status) column, that means it's running. 
+
 If it says PD, it means pending (i.e., it's waiting on the queue)
 
 # More information?
 
 ## Stampede2 Multi-Factor Authentication
+
 <https://portal.tacc.utexas.edu/tutorials/multifactor-authentication>
 
 ## Stampede2 user guide
+
 <https://portal.tacc.utexas.edu/user-guides/stampede2>
