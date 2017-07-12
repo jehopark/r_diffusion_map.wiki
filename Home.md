@@ -1,5 +1,3 @@
-Welcome to the R Diffusion Map wiki!
-
 # Login to Stampede2
 
 ## via XSEDE login node
