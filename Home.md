@@ -15,10 +15,11 @@ Once you logged in to login.xsede.org, then
 Note: If you haven't set up TACC's multifactor authentication, please set it up
 
 # Submit a job
+
 ## batch script for running an R job (serial)
 
 The following is an example running an R script using one node:
-==== 
+
     #SBATCH -J myRjob           # Job name (change this)
     #SBATCH -o myRjob.o%j       # Name of stdout output file (change this)
     #SBATCH -e myRjob.e%j       # Name of stderr error file (change this)
